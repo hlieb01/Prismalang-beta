@@ -1,19 +1,17 @@
-# Repository research log
+# Prismalang repository research log
 
-**Checked:** 2026-12-07. **Account:** `hlieb01` via the session's authenticated GitHub CLI. This records only the search performed in this task; it is not proof that no other copies exist outside the visible account/scope.
+**Checked:** 2026-12-07 via authenticated GitHub account `hlieb01`.
 
-## Initial inspection
+## Repository ownership map confirmed by the owner
 
-Before the project scaffold was added, the following repos were empty:
+- `hlieb01/Prismalang-beta` — **Prismalang programming language**. Keep language source/compiler work here.
+- `hlieb01/Prismatical-gameengine` — **Prismatical game engine**. Engine source belongs here.
+- `hlieb01/Prismatical-workshop` — a separate workshop repository; empty when inspected.
 
-- `hlieb01/Prismalang-beta` — public; empty before this task's first project-code commit.
-- `hlieb01/Prismatical-gameengine` — public; empty at inspection.
-- `hlieb01/Prismatical-workshop` — public; empty at inspection.
+The owner clarified that Prismalang is the programming language and Prismatical is the engine. The assistant previously put an engine prototype in the language repo by mistake; it is being moved to the separate engine repository. Do not repeat this conflation.
 
-GitHub code search scoped to owner `hlieb01` returned no results for `Prisma-3x`, `Prismalang`, or `MEMORY_FILES` at inspection time. Search indexing and permissions can be incomplete; do not infer that unrelated/private repositories contain no relevant work without inspecting them if the owner asks.
+## Search findings and caveats
 
-## Current repository state
+Before the assistant-generated project files were added, these candidate repositories were empty. GitHub code search scoped to owner `hlieb01` returned no matches for `Prisma-3x`, `Prismalang`, or `MEMORY_FILES` at that time. This does not prove no copy exists outside the account/scope or indexed search.
 
-`Prismalang-beta` now has the `MEMORY_FILES/` working-memory directory and a small C++17 1D train proof of concept. Its scope and limitations are documented in the root `README.md` and memory files. Build/test verification for the prototype passed: `make test`, `make demo` (reaches `distance=20/20`, `arrived=yes`), plus AddressSanitizer/UndefinedBehaviorSanitizer tests. These results apply only to the committed prototype, not to the planned Prisma-3x compiler, LLVM/JIT, full engine, GUI renderer, editor, or SDKShop.
-
-`Prismatical-gameengine` and `Prismatical-workshop` remain untouched. `Prismalang-beta` was chosen as the home for the combined language/engine concept because its name most directly matches the project; this is an organizational choice, not proof it is the eventual canonical source repository.
+At the time of this correction, no parser/compiler/LLVM/JIT implementation for Prismalang had been verified. Any current implementation status must be checked against the repository after engine-code removal.

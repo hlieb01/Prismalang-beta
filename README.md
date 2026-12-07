@@ -1,28 +1,11 @@
-# Prismalang — first runnable slice
+# Prismalang — programming language
 
-This repository currently contains the first small C++ prototype inspired by the project concept: a generic vector, a 1D track, a transport moving along that track, and a dependency-free 2D ASCII projection. It is a proof of concept, not the Prismalang language, not an LLVM compiler, and not a production renderer or game engine.
+**Prismalang is a programming language; Prismatical is a separate game engine.** This repository is for the Prismalang/Prisma-3x language. The game engine repository is [Prismatical-gameengine](https://github.com/hlieb01/Prismatical-gameengine).
 
-## Requirements
+The owner-provided concept describes a statically typed language with type inference, a planned LLVM IR backend (JIT for editor workflows and AOT for release), lazy thunks, dynamic function lookup, and a configurable soft borrow checker. These are design goals, not claims of implemented behavior.
 
-- C++17 compiler (`c++` or `g++`)
-- GNU Make
-- No third-party libraries
+## Current implementation status
 
-## Build, run, test
+No lexer, parser, compiler, LLVM/JIT backend, or executable language implementation has been verified in this repository yet. The C++ train prototype that was previously placed here belongs to the separate Prismatical engine and is being relocated. It must not be counted as Prismalang implementation.
 
-```sh
-make demo
-make test
-```
-
-The demo simulates a train moving at 4 distance units per second along a 20-unit 1D track, advancing in half-second ticks. It exits successfully when the train reaches the endpoint. Tests cover vector arithmetic, track interpolation, movement/clamping, invalid inputs, and renderer output.
-
-## Current boundaries
-
-- `Vec<N>` and `Track<N>` are dimension-generic foundations; the demo exercises `N=1`.
-- `Transport<N>` is a minimal constant-speed mover, not a physics or ECS system.
-- `AsciiBackend2D` is a terminal visualization of a 1D route, not a windowed/GPU graphics backend.
-- No Prisma-3x syntax, LLVM/JIT, hot reload, editor, package manager, or external SDK has been implemented.
-- The 1D proof of concept is now verified. Subsequent roadmap work should be split into one bounded increment at a time rather than treated as already implemented.
-
-See [`MEMORY_FILES/`](MEMORY_FILES/00_INDEX.md) for durable project context, constraints, and repository research.
+Before implementing the language, agree on a small language-specific milestone (for example, a grammar and a tested lexer/parser). See [`MEMORY_FILES/`](MEMORY_FILES/00_INDEX.md) for the clarified repository map and current status.

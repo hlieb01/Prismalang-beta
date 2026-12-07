@@ -1,27 +1,11 @@
-# Decisions, constraints, and non-goals
+# Prismalang — language constraints and decisions
 
-This is a memory of decisions stated in the owner-provided concept note, not an immutable policy. A newer explicit owner instruction takes precedence.
+These notes capture the owner's language concept; a newer explicit owner decision takes precedence.
 
-## Scope guardrails
-
-- **Do not add new packages, features, or languages before the 1D train demo runs.** The immediate milestone is compile and run the stated 1D foundation.
-- Do not describe Prismalang as a Unity/Godot/Unreal replacement or promise it is superior. The goal is a different project with an honest scope.
-- Do not promise commercial 5D–10D games: these dimensions are for art, demos, visualization, and research. The realistic product focus is 1D–3D; 4D is niche.
-- No console targets (Xbox/PlayStation/Switch): explicitly excluded due to NDA, dev-kit, and corporate requirements.
-- Android, VR, and Web are reserved/future possibilities, not v0.1 delivery targets.
-- JVM packages are editor-PC only, unstable, and require JVM 21 + ZGC; not supported in runtime-PC.
-- Do not implement FTP; the note explicitly rejects it as obsolete/insecure.
-- One YouTube channel, not four. English is primary; Russian and Ukrainian are dubs; Chinese, Turkish, and German are subtitles with editing. One Shorts version, English audio plus on-screen text and subtitles.
-
-## Architecture choices recorded
-
-- One engine/core with generic N-dimensional math and renderer backends, rather than ten separate engines.
-- Dimension is a project/scene parameter; MULTID scenes may transition between dimensions.
-- Monaco via WebView for editor text editing; do not build an editor from scratch absent a new reason.
-- TextMate grammar for Prisma-3x; use existing grammar support for Rust and Go.
-- SDKShop metadata via GitHub `index.yaml`; package integrity/authenticity and ABI/version compatibility are mandatory design requirements, not optional polish.
-- `.prismdl` and `.prismlib` are related containers with different code payloads and runtime semantics; do not conflate reloadable bitcode with native libraries.
-
-## Caution
-
-These are plans and constraints from the concept document. Before implementation, verify the latest user intent and the actual repository state. Resolve conflicts by asking or reporting the mismatch; do not silently expand scope.
+- Prismalang is the programming language. Prismatical is a separate game engine. Never label engine code as Prismalang implementation.
+- LLVM IR is the planned backend; the note distinguishes JIT for editor use and AOT for release. Do not claim LLVM/JIT exists without source and tests.
+- The delimiter pairs have intended distinct roles: `()` call/grouping, `[]` array/indexing, `{}` block/record, `<>` thunk, `/\ ... \\/` pipeline.
+- Borrow checking is planned to have configurable strictness (`off`, `low`, `medium`, `high`); do not claim safety guarantees until implemented and validated.
+- Dynamic `Function.run("name")` is planned via a module symbol table; do not present it as working without an implementation.
+- Avoid asserting language features are implemented based only on the concept document. Distinguish syntax proposals, compiler implementation, integration and tests.
+- This repo is the language project; engine implementation belongs in `Prismatical-gameengine`. Cross-repo integration must preserve the project boundary.
