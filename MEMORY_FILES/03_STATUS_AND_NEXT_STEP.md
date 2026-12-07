@@ -1,20 +1,21 @@
 # Status and next step
 
-## Status from the owner-provided note (2026-12-07)
+## Verified implementation (2026-12-07)
 
-- Project status is described as “concept + architecture recorded; code in development.”
-- The note says a 1D train skeleton is written but not yet built.
-- It claims `Vec<1>`, `Track<1>`, `Transport<1>`, and `backend-2d` are written and need compiling/running.
-- These implementation claims have **not** been verified against source files in this session. The candidate GitHub repository `hlieb01/Prismalang-beta` was empty when inspected; see `04_REPOSITORY_RESEARCH.md`.
+The repository now contains a minimal C++17 proof of concept: `Vec<N>`, `Track<N>`, `Transport<N>`, and `AsciiBackend2D` (a terminal/ASCII projection only). `src/main.cpp` simulates a train on a 20-unit 1D track. This is not Prisma-3x, not LLVM/JIT, and not a real graphical renderer or production engine.
 
-## Immediate next step (per owner note)
+Verified from the current repository:
 
-1. Locate the actual source files/worktree for the 1D train skeleton.
-2. Inspect build files, compiler/toolchain requirements, and repository conventions.
-3. Build and run the smallest working 1D train demo using only existing components.
-4. Record the exact command, environment, output, failures, and tests. Do not proceed to new packages/features until the train runs.
+- `make test` passes with `-Wall -Wextra -Wpedantic -Werror`.
+- `make demo` builds and completes at `distance=20/20`, reporting `arrived=yes`.
+- The test binary also passes with AddressSanitizer and UndefinedBehaviorSanitizer enabled.
+- Tests cover vector arithmetic, track length/interpolation, movement, endpoint clamping, zero-length tracks, invalid input, and renderer updates including both endpoints.
 
-## Roadmap as stated (planning estimates, not commitments)
+## Next step
+
+The immediate v0.1 proof-of-concept milestone is satisfied. Before expanding into the larger v0.2 roadmap (2D sprites, AABB, tiles, and scenes), inspect the current implementation and agree on the first specific increment. Treat this code as a learning prototype, not evidence that the rest of the concept is implemented.
+
+## Original plan (estimates, not commitments)
 
 - v0.1: 1D train, `Vec<1>`, `Transport<1>`, backend-2d — 2 weeks.
 - v0.2: 2D sprites, AABB, tiles, scenes — 2 months.

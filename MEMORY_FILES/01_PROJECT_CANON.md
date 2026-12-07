@@ -1,6 +1,6 @@
 # Prismalang — project canon (owner-provided plan)
 
-**Version/status:** concept 0.1.0; architecture recorded, implementation is at an early stage according to the source note. This file records intent, not verified code.
+**Version/status of the source plan:** concept 0.1.0; architecture recorded, implementation early-stage per the source note. This records intent, not verified code.
 
 ## Product
 
@@ -17,7 +17,7 @@ Core pitch: one codebase and one `Vec<N>` foundation, from 1D rhythm games to hi
 - Static typing with type inference; LLVM IR backend; dynamic function lookup by string via a symbol table in `.prismdl`.
 - Five delimiter pairs have distinct meanings: `()` calls/grouping, `[]` arrays/indexing, `{}` blocks/records, `<>` lazy thunks, and `/\ ... \\/` pipelines.
 - Soft borrow-checking levels: off, low, medium, high; the high level is intended to behave like a compile-time strict checker. `@leak(...)` is an explicit opt-out.
-- The source syntax and capabilities in the concept note are proposals and must not be described as implemented without code/tests.
+- These syntax and language capabilities are proposals in the concept note; do not describe them as implemented without source and tests.
 
 ## Engine design (planned)
 
@@ -31,10 +31,14 @@ Core pitch: one codebase and one `Vec<N>` foundation, from 1D rhythm games to hi
 - `.prisma`: source; `.prismdl`: compiled module/LLVM bitcode; `.prismlib`: native engine library; `.prismidl`: IDL; `.prismat`: asset; `.prismas`: scene.
 - Proposed shared module container sections: header, symbols, types, code, thunks, dependencies, metadata. `.prismdl` is reloadable bitcode; `.prismlib` is native object code with stable ABI and no hot reload.
 - SDKShop packages are described by `index.yaml`; required safeguards include SHA-256, Ed25519 author signatures, ABI compatibility, and engine-version bounds.
-- Stability labels: stable, unstable, deprecated. JVM packages are editor-only/unstable (JVM 21 + ZGC); never assume they work in runtime.
+- Stability labels: stable, unstable, deprecated. JVM packages are editor-only/unstable (JVM 21 + ZGC); do not assume they work in runtime.
 
 ## Distribution and media (planned)
 
 - v0.1 distribution: `install.sh` and GitHub Releases; desktop Hub later.
 - Initial bundle targets: sdk-pc, editor-pc, runtime-pc for Windows x64, Linux x64, macOS ARM64. Android/VR/Web are reserved, not v0.1. Consoles are out of scope.
 - YouTube plan: one channel, English primary, Russian and Ukrainian dubs, other listed languages via subtitles; Shorts are not duplicated into separate dubbed versions.
+
+## Implemented prototype caveat
+
+A first C++17 proof of concept exists in this repository: `Vec<N>`, `Track<N>`, `Transport<N>`, and a terminal-only `AsciiBackend2D` visualizing a 1D train. It does not implement Prisma-3x, LLVM/JIT, a production renderer, the editor, or the remaining engine/ecosystem roadmap. See `03_STATUS_AND_NEXT_STEP.md` for verified build/test results.
